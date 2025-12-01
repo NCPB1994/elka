@@ -230,4 +230,9 @@ let first = numbers.shift();
 console.log(numbers);
 console.log(first);
 
- 
+const toysGrid = document.querySelector(".yous-grid");
+
+toysGrid.forEach((toy, index) => {
+
+
+});
