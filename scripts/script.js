@@ -234,5 +234,42 @@ const toysGrid = document.querySelector(".yous-grid");
 
 toysGrid.forEach((toy, index) => {
 
+});
 
+fetch("/data")
+.then(response => {
+  if (!response.ok) {
+    throw new Error("Ошибка сервера");
+  }
+  return response.json();
+})
+.then(data => {
+console.log("Данные получены", data);
+}); 
+
+saveTreeBtn.addEventListener("click",() => {
+  const resultCurrentTreeData = getResultCurrentTreeData();
+  const resultCurrentTreeJSON = JSON.stringify(resultCurrentTreeData);
+
+  fetch("/save-tree", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body:resultCurrentTreeJSON
+  })
+  .then(response => {
+    if(!response.ok) {
+      throw new Error("Ошибка при сохранении елки");
+    }
+    return response.json();
+  })
+  .then(data => {
+    console.log("Ответ сервера:", data);
+    alert("Елка сохранена");
+  })
+  .catch(error => {
+    console.log("Ошибка:",error);
+    alert("Не удалось сохранить елку");
+  });
 });
